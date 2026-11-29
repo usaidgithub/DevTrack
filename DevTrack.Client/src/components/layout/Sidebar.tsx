@@ -17,7 +17,7 @@ import { useAuth } from "../../contexts/AuthContext";
 const navigation = [
     {
         name: "Dashboard",
-        path: "/",
+        path: "/dashboard",
         icon: LayoutDashboard,
     },
     {

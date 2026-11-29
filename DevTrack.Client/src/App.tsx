@@ -12,18 +12,20 @@ import Projects from "./pages/Projects";
 import ProjectDetails from "./pages/ProjectDetails";
 import KanbanBoard from "./pages/KanbanBoard";
 import Tasks from "./pages/Tasks";
+import Landing from "./pages/Landing";
 
 function App() {
     return (
         <Routes>
             {/* Public routes */}
+            <Route path="/" element={<Landing />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
 
             {/* Protected application routes */}
             <Route element={<ProtectedRoute />}>
                 <Route element={<MainLayout />}>
-                    <Route path="/" element={<Dashboard />} />
+                    <Route path="/dashboard" element={<Dashboard />} />
                     <Route path="/projects" element={<Projects />} />
                     <Route path="/kanban" element={<KanbanBoard />} />
                     <Route path="/tasks" element={<Tasks/>} />

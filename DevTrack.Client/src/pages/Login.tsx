@@ -45,7 +45,7 @@ function Login() {
         try {
             await login(formData);
 
-            navigate("/", { replace: true });
+            navigate("/dashboard", { replace: true });
         } catch (err) {
             if (axios.isAxiosError(err)) {
                 setError(
@@ -65,7 +65,7 @@ function Login() {
     }
 
     if (isAuthenticated) {
-        return <Navigate to="/" replace />;
+        return <Navigate to="/dashboard" replace />;
     }
 
     return (
