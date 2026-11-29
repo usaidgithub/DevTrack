@@ -41,10 +41,15 @@ builder.Services.AddCors(options =>
     });
 });
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseSqlServer(
-        builder.Configuration.GetConnectionString("DefaultConnection")
-    )
-);
+{
+    var rawConnectionString = builder.Configuration
+        .GetConnectionString("DefaultConnection");
+
+    var connectionString =
+        PostgresConnectionString.Convert(rawConnectionString!);
+
+    options.UseNpgsql(connectionString);
+});
 
 // ASP.NET Core Identity configuration
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
@@ -118,7 +123,10 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
-app.UseHttpsRedirection();
+if (app.Environment.IsDevelopment())
+{
+    app.UseHttpsRedirection();
+}
 
 app.UseCors("DevTrackClient");
 
