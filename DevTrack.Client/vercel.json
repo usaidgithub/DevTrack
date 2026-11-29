@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://devtrack-hx1o.onrender.com/api/:path*"
+    }
+  ]
+}
