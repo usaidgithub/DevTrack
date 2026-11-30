@@ -8,7 +8,6 @@ import {
     LayoutDashboard,
     FolderKanban,
     ListTodo,
-    Settings,
     LogOut,
 } from "lucide-react";
 
@@ -95,15 +94,6 @@ function Sidebar() {
             </div>
 
             <div className="sidebar-bottom">
-                <p className="sidebar-label">PREFERENCES</p>
-
-                <button
-                    type="button"
-                    className="nav-link settings-link"
-                >
-                    <Settings size={19} />
-                    <span>Settings</span>
-                </button>
 
                 <div className="sidebar-footer">
                     <div className="user-avatar">
